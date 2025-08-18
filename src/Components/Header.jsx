@@ -25,7 +25,7 @@ function Header() {
           >
             <img
               width="80"
-              src="https://play-lh.googleusercontent.com/LTFZdtNXaVlhPpIq0lK26sMeYVFV9xm4WA89dMX3_pwsg2sE5dgefyQNbFLUwDKX9PS2"
+              src="https://www.codester.com/static/uploads/items/000/041/41164/icon.png"
               alt="RBuilder Logo"
               style={{ borderRadius: '8px' }}
             />
