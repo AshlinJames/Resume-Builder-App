@@ -10,7 +10,9 @@ import TextField from '@mui/material/TextField';
 
 const steps = ['Basic Information', 'contact details', 'educational details', 'work experience', 'skills and certifications', 'review and submit'];
 
+
 function Steps() {
+  const skillsuggestionarray = ['NODE.JS', 'EXPRESS', 'ANGULAR', 'REACT', 'MONGODB', 'EXPRESS', 'BOOTSTRAP', 'TAILWIND', 'CSS', 'GIT']
   const [activeStep, setActiveStep] = React.useState(0);
   const [skipped, setSkipped] = React.useState(new Set());
 
@@ -106,19 +108,34 @@ function Steps() {
       case 4: return (
         <div>
           <h3>Skills</h3>
-          <div className="d-flex row p-3">
-            <TextField id="standard-basic-name" label="Full Name" variant="standard" />
-            <TextField id="standard-basic-job" label="Job Title" variant="standard" />
-            <TextField id="standard-basic-location" label="Location" variant="standard" />
+          <div className="d-flex align-items-center justify-content-between p-3">
+            <TextField sx={{ width: '400px' }} id="standard-basic-skill" label="Add Skills" variant="standard" />
+            <Button variant="text">Add</Button>
+
           </div>
+          <h5>Suggestions:</h5>
+          <div className="d-flex-wrap justify-content-between my-3">
+            {
+              skillsuggestionarray.map(userskill => (
+                <Button className='m-1' key={userskill} variant="outlined">{userskill}</Button>
+
+              ))
+            }
+          </div>
+          <h5>Added Skills:</h5>
+          <div className="d-flex flex-wrap justify-content-between my-3">
+            {/* span must duplicate according to the user added skills */}
+           <span className='btn btn-primary d-flex align-items-center justify-content-center'>REACT <button className='text-light btn'>X</button></span>
+          </div>
+
         </div>
       )
       case 5: return (
         <div>
           <h3>Professional Summary</h3>
           <div className="d-flex row p-3">
-            <TextField id="standard-basic-summary" label="Write a short summary of yourself" multiline rows="4" defaultValue="I am currently looking for a job "variant="standard" />
-           
+            <TextField id="standard-basic-summary" label="Write a short summary of yourself" multiline rows="4" defaultValue="I am currently looking for a job " variant="standard" />
+
           </div>
         </div>
       )

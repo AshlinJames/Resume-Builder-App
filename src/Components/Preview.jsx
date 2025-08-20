@@ -5,12 +5,28 @@ import { Link } from 'react-router-dom';
 import Divider from '@mui/material/Divider';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import { FaFileDownload } from "react-icons/fa";
+import { FaHistory } from "react-icons/fa";
+import Edit from './Edit';
 
 
 
 function Preview() {
     return (
-        <div style={{marginTop:'100px', marginLeft:'50px'}}>
+        <div style={{ marginTop: '100px', marginLeft: '50px' }}>
+            <Stack direction={'row'} sx={{ justifyContent: 'flex-end' }}>
+                <Stack direction={'row'} >
+                    {/* download */}
+                    <FaFileDownload className='text-primary fs-2 m-3' />
+                    {/* Edit */}
+                    <div><Edit /></div>
+
+                    {/* history */}
+                    <Link to={'/history'}><FaHistory className='text-primary fs-2 m-3' /></Link>
+                    <Link to={'/resume'}> <button className='btn text-primary m-3'>Back</button></Link>
+
+                </Stack>
+            </Stack>
             <Box component="section" >
                 <Paper elivation={3} sx={{ p: 2, textAlign: 'center' }}>
                     <h2>Name</h2>
@@ -35,7 +51,7 @@ function Preview() {
                     <p><span>company</span> | <span>location</span> | <span>duration</span></p>
 
                     <Divider sx={{ fontSize: '25px', marginBottom: '10px' }}>Skills</Divider>
-                    <Stack spacing={2} direction="row" sx={{flexWrap:"wrap",gap:'10 px'}}>
+                    <Stack spacing={2} direction="row" sx={{ flexWrap: "wrap", gap: '10 px' }}>
                         <Button variant="contained">user skill</Button>
                     </Stack>
 
