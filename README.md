@@ -1,12 +1,27 @@
-# React + Vite
+# Resume Builder Creation -STEPS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+1. create react project using command npm create vite@latest project-name -- --template react
 
-Currently, two official plugins are available:
+2. Remove unwanted codes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+3. Run the react app using command: npm run dev
 
-## Expanding the ESLint configuration
+4. Installing 3rd party libabries
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+       - Material UI : npm install @mui/material @emotion/react @emotion/styled
+
+       - React Icons : npm install react-icons --save
+
+5. Create components:
+
+    - Create page folder
+
+    - Create component folder
+
+6. Setup url for components
+
+    - install react-router-dom: npm i react-router-dom
+
+7. Design page
+
+8. Create state to store data in each user interaction pages

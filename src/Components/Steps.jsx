@@ -16,6 +16,42 @@ function Steps() {
   const [activeStep, setActiveStep] = React.useState(0);
   const [skipped, setSkipped] = React.useState(new Set());
 
+  // state for storing user input data
+  const [userInput, setUserInput] = React.useState({
+    personalData: {
+      name: '',
+      jobTitle: '',
+      location: ''
+    },
+
+    contactDetails: {
+      email: '',
+      phone: '',
+      github: '',
+      linkedin: '',
+      portfolio: ''
+    },
+    educationDetails: {
+      course: '',
+      college: '',
+      university: '',
+      year: ''
+    },
+    experience: {
+      jobRole: '',
+      company: '',
+      jobLocation: '',
+      duration: ''
+    },
+    skills: [],
+    summary: ''
+  })
+  console.log(userInput);
+
+
+
+
+
   const isStepOptional = (step) => {
     return step === 1;
   };
@@ -55,16 +91,18 @@ function Steps() {
   const handleReset = () => {
     setActiveStep(0);
   };
-  //reder the content corresponding to array index[oro stepilm different contents varan]
+  //render the content corresponding to array index[oro stepilm different contents varan]
   const rendersteparraycontent = (stepcount) => {
     switch (stepcount) {
       case 0: return (
         <div>
           <h3>Personal Details</h3>
           <div className="d-flex row p-3">
-            <TextField id="standard-basic-name" label="Full Name" variant="standard" />
-            <TextField id="standard-basic-job" label="Job Title" variant="standard" />
-            <TextField id="standard-basic-location" label="Location" variant="standard" />
+            <TextField id="standard-basic-name" label="Full Name" variant="standard"
+              //spread operator(...)
+              onChange={e => setUserInput({ ...userInput, personalData: { ...userInput.personalData, name: e.target.value } })} />
+            <TextField id="standard-basic-job" label="Job Title" variant="standard" onChange={e => setUserInput({ ...userInput, personalData: { ...userInput.personalData, jobTitle: e.target.value } })} />
+            <TextField id="standard-basic-location" label="Location" variant="standard" onChange={e => setUserInput({ ...userInput, personalData: { ...userInput.personalData, location: e.target.value } })} />
           </div>
         </div>
       )
@@ -72,11 +110,12 @@ function Steps() {
         <div>
           <h3>Contact Details</h3>
           <div className="d-flex row p-3">
-            <TextField id="standard-basic-mail" label="Email" variant="standard" />
-            <TextField id="standard-basic-phone" label="Phone Number" variant="standard" />
-            <TextField id="standard-basic-github" label="Github Profile Link" variant="standard" />
-            <TextField id="standard-basic-linkedin" label="Likedin Profile Link" variant="standard" />
-            <TextField id="standard-basic-portfolio" label="Portfolio  Link" variant="standard" />
+            <TextField id="standard-basic-mail" label="Email" variant="standard"
+              onChange={e => setUserInput({ ...userInput, contactDetails: { ...userInput.contactDetails, email: e.target.value } })} />
+            <TextField id="standard-basic-phone" label="Phone Number" variant="standard" onChange={e => setUserInput({ ...userInput, contactDetails: { ...userInput.contactDetails, phone: e.target.value } })} />
+            <TextField id="standard-basic-github" label="Github Profile Link" variant="standard" onChange={e => setUserInput({ ...userInput, contactDetails: { ...userInput.contactDetails, github: e.target.value } })} />
+            <TextField id="standard-basic-linkedin" label="Likedin Profile Link" variant="standard" onChange={e => setUserInput({ ...userInput, contactDetails: { ...userInput.contactDetails, linkedin: e.target.value } })} />
+            <TextField id="standard-basic-portfolio" label="Portfolio  Link" variant="standard" onChange={e => setUserInput({ ...userInput, contactDetails: { ...userInput.contactDetails, portfolio: e.target.value } })} />
 
           </div>
         </div>
@@ -85,10 +124,10 @@ function Steps() {
         <div>
           <h3>Education Details</h3>
           <div className="d-flex row p-3">
-            <TextField id="standard-basic-course" label="Course Name" variant="standard" />
-            <TextField id="standard-basic-college" label="College Title" variant="standard" />
-            <TextField id="standard-basic-university" label="University" variant="standard" />
-            <TextField id="standard-basic-year" label="Year Of Passout" variant="standard" />
+            <TextField id="standard-basic-course" label="Course Name" variant="standard" onChange={e => setUserInput({ ...userInput, education: { ...userInput.education, course: e.target.value } })} />
+            <TextField id="standard-basic-college" label="College Title" variant="standard" onChange={e => setUserInput({ ...userInput, education: { ...userInput.education, college: e.target.value } })} />
+            <TextField id="standard-basic-university" label="University" variant="standard" onChange={e => setUserInput({ ...userInput, education: { ...userInput.education, university: e.target.value } })} />
+            <TextField id="standard-basic-year" label="Year Of Passout" variant="standard" onChange={e => setUserInput({ ...userInput, education: { ...userInput.education, year: e.target.value } })} />
 
           </div>
         </div>
@@ -97,10 +136,10 @@ function Steps() {
         <div>
           <h3>Professional Details</h3>
           <div className="d-flex row p-3">
-            <TextField id="standard-basic-role" label="Job or Internship" variant="standard" />
-            <TextField id="standard-basic-company" label="Company Name" variant="standard" />
-            <TextField id="standard-basic-clocation" label=" Company Location" variant="standard" />
-            <TextField id="standard-basic-duration" label="Duration" variant="standard" />
+            <TextField id="standard-basic-role" label="Job or Internship" variant="standard" onChange={e => setUserInput({ ...userInput, experience: { ...userInput.experience, jobRole: e.target.value } })} />
+            <TextField id="standard-basic-company" label="Company Name" variant="standard" onChange={e => setUserInput({ ...userInput, experience: { ...userInput.experience, company: e.target.value } })} />
+            <TextField id="standard-basic-clocation" label=" Company Location" variant="standard" onChange={e => setUserInput({ ...userInput, experience: { ...userInput.experience, jobLocation: e.target.value } })} />
+            <TextField id="standard-basic-duration" label="Duration" variant="standard" onChange={e => setUserInput({ ...userInput, experience: { ...userInput.personalData, duration: e.target.value } })} />
 
           </div>
         </div>
@@ -125,7 +164,7 @@ function Steps() {
           <h5>Added Skills:</h5>
           <div className="d-flex flex-wrap justify-content-between my-3">
             {/* span must duplicate according to the user added skills */}
-           <span className='btn btn-primary d-flex align-items-center justify-content-center'>REACT <button className='text-light btn'>X</button></span>
+            <span className='btn btn-primary d-flex align-items-center justify-content-center'>REACT <button className='text-light btn'>X</button></span>
           </div>
 
         </div>
@@ -134,7 +173,7 @@ function Steps() {
         <div>
           <h3>Professional Summary</h3>
           <div className="d-flex row p-3">
-            <TextField id="standard-basic-summary" label="Write a short summary of yourself" multiline rows="4" defaultValue="I am currently looking for a job " variant="standard" />
+            <TextField id="standard-basic-summary" label="Write a short summary of yourself" multiline rows="4" defaultValue="I am currently looking for a job " variant="standard" onChange={e => setUserInput({ ...userInput, summary: e.target.value })} />
 
           </div>
         </div>
