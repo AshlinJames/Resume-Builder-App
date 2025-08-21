@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom'
 function LandingPage() {
   return (
     <>
-      <section className='container-fluid first' style={{ width: '100%', height: '450px', backgroundImage: "url('https://www.shutterstock.com/image-photo/indian-asian-young-business-professionals-260nw-2474120445.jpg')", backgroundAttachment: 'fixed', backgroundPosition: 'top', backgroundSize: 'cover' }} id='part1'>
-        <div className="row pt-5">
+      <section className='container-fluid first' style={{ width: '100%', height: '100vh', backgroundImage: "url('https://www.shutterstock.com/image-photo/indian-asian-young-business-professionals-260nw-2474120445.jpg')", backgroundAttachment: 'fixed', backgroundPosition: 'top', backgroundSize: 'cover' }} id='part1'>
+        <div className="row  align-items-center">
           <div className='col-12 col-md-4'> </div>
           <div className='col-12 col-md-4 shadow border py-5 rounded mt-5 text-center' style={{ backgroundColor: "rgb(255,255,255,0.5)" }}>
             <h3>Designed to get hired</h3>
