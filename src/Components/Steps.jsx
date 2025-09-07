@@ -178,7 +178,10 @@ function Steps({ userInput, setUserInput }) {
 
   }
 
+  //addResume
+  const handleAddResume = () => {
 
+  }
   return (
     <>
       <Box sx={{ width: '100%' }}>
@@ -235,9 +238,11 @@ function Steps({ userInput, setUserInput }) {
                   Skip
                 </Button>
               )}
-              <Button onClick={handleNext}>
-                {activeStep === steps.length - 1 ? 'Finish' : 'Next'}
-              </Button>
+              {
+                activeStep === steps.length - 1 ?
+                  <Button onClick={handleAddResume} >FINISH</Button> :
+                  <Button onClick={handleNext}>NEXT</Button>
+              }
             </Box>
           </React.Fragment>
         )}
